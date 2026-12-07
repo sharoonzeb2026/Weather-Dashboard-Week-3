@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="shortcut icon" href="weather.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+
+    <title>Weather Dashboard</title>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <h1>☀️ Weather Dashboard</h1>
+
+        <!-- Search Form -->
+        <form id="searchForm">
+
+            <input type="search" id="cityInput" name="city" placeholder="Enter Your City Name"
+                aria-label="Enter your city name">
+
+            <button type="submit">
+                Search City
+            </button>
+
+        </form>
+
+        <p id="errorMessage" role="alert"></p>
+        
+
+    </header>
+
+
+    <!-- CURRENT WEATHER -->
+    <section class="currentweather">
+
+        <h2 id="cityName">Peshawar</h2>
+
+        <p>
+            <span id="temperature">24°C</span>
+            <span id="weatherCondition">Partly Cloudy 🌤️</span>
+        </p>
+
+        <hr>
+
+        <div class="weather-details">
+
+            <p>
+                💨 Wind:
+                <span id="windSpeed">15 km/h</span>
+            </p>
+
+            <p>
+                💧 Humidity:
+                <span id="humidity">45%</span>
+            </p>
+
+        </div>
+
+        <!-- Temperature Unit Button -->
+        <button type="button" id="unitToggle">
+            Switch to °F
+        </button>
+
+    </section>
+
+
+    <!-- 7 DAYS FORECAST -->
+    <div class="nextforecast">
+
+        <h3>7 DAYS FORECAST</h3>
+
+        <div class="forecast-container" id="forecastContainer">
+        </div>
+
+  
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        Copyrights &copy; The Rights of this Page are Reserved.
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
