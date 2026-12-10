@@ -1,99 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="shortcut icon" href="weather.png" type="image/png">
-    <link rel="stylesheet" href="style.css">
-
-    <title>Weather Dashboard</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Live weather dashboard with saved favourite cities and a seven-day forecast.">
+  <title>Weather Dashboard | Week 4</title>
+  <link rel="shortcut icon" href="weather.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
+  <header class="site-header">
+    <h1>☀️ Weather Dashboard</h1>
+    <form id="searchForm" class="search-form">
+      <label class="sr-only" for="cityInput">Enter a city name</label>
+      <input type="search" id="cityInput" name="city" placeholder="Enter your city name" autocomplete="off">
+      <button type="submit" id="searchButton">Search City</button>
+    </form>
+    <p id="errorMessage" class="message" role="alert"></p>
+    <p id="loadingMessage" class="message" aria-live="polite"></p>
+  </header>
 
-    <!-- HEADER -->
-    <header>
-
-        <h1>☀️ Weather Dashboard</h1>
-
-        <!-- Search Form -->
-        <form id="searchForm">
-
-            <input type="search" id="cityInput" name="city" placeholder="Enter Your City Name"
-                aria-label="Enter your city name">
-
-            <button type="submit">
-                Search City
-            </button>
-
-        </form>
-
-        <p id="errorMessage" role="alert"></p>
-        
-
-    </header>
-
-
-    <!-- CURRENT WEATHER -->
-    <section class="currentweather">
-
+  <main>
+    <section class="currentweather" aria-labelledby="cityName">
+      <div class="city-heading">
         <h2 id="cityName">Peshawar</h2>
+        <button type="button" id="saveCityButton" class="save-button" aria-label="Save current city to favourites">＋ Save city</button>
+      </div>
 
-        <p>
-            <span id="temperature">24°C</span>
-            <span id="weatherCondition">Partly Cloudy 🌤️</span>
-        </p>
+      <div class="current-summary">
+        <span id="temperature">--°C</span>
+        <span id="weatherCondition">Loading weather...</span>
+      </div>
 
-        <hr>
+      <hr>
 
-        <div class="weather-details">
+      <div class="weather-details">
+        <p>💨 Wind: <span id="windSpeed">-- km/h</span></p>
+        <p>💧 Humidity: <span id="humidity">--%</span></p>
+      </div>
 
-            <p>
-                💨 Wind:
-                <span id="windSpeed">15 km/h</span>
-            </p>
+      <button type="button" id="unitToggle" class="unit-button">Switch to °F</button>
 
-            <p>
-                💧 Humidity:
-                <span id="humidity">45%</span>
-            </p>
-
-        </div>
-
-        <!-- Temperature Unit Button -->
-        <button type="button" id="unitToggle">
-            Switch to °F
-        </button>
-
+      <section class="favourites" aria-labelledby="favouritesTitle">
+        <h3 id="favouritesTitle">⭐ Favourite Cities</h3>
+        <p id="favouritesEmpty" class="empty-favourites">No saved cities yet. Save a city to see it here.</p>
+        <div id="savedCitiesContainer" class="saved-cities" aria-label="Saved cities"></div>
+      </section>
     </section>
 
+    <section class="nextforecast" aria-labelledby="forecastTitle">
+      <h3 id="forecastTitle">7 DAYS FORECAST</h3>
+      <div class="forecast-container" id="forecastContainer"></div>
+    </section>
+  </main>
 
-    <!-- 7 DAYS FORECAST -->
-    <div class="nextforecast">
-
-        <h3>7 DAYS FORECAST</h3>
-
-        <div class="forecast-container" id="forecastContainer">
-        </div>
-
-  
-
-    </div>
-
-
-    <!-- FOOTER -->
-    <footer>
-
-        Copyrights &copy; The Rights of this Page are Reserved.
-
-    </footer>
-
-
-    <!-- JAVASCRIPT -->
-    <script src="script.js"></script>
-
+  <footer>
+    <p>Weather Dashboard · Built with HTML, CSS, JavaScript &amp; Open-Meteo API</p>
+  </footer>
 </body>
-
 </html>
